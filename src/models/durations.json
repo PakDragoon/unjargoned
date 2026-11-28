@@ -1,0 +1,38 @@
+[
+  {
+    "file": "audio/models/s1.mp3",
+    "seconds": 33.6,
+    "frames": 1008,
+    "hash": "d0ed3a5aa263e9bb1425242f01016592f459a675eabd5132880417bff178a557"
+  },
+  {
+    "file": "audio/models/s2.mp3",
+    "seconds": 37.12,
+    "frames": 1114,
+    "hash": "dab2f30c5f14b1d2879910ebc68145459ae954632131b81c4227eba34e7716aa"
+  },
+  {
+    "file": "audio/models/s3.mp3",
+    "seconds": 47.76,
+    "frames": 1433,
+    "hash": "9c27c9addba03c38769bb50853427452b971bba1f4e9dfe91f096f62cdcc5740"
+  },
+  {
+    "file": "audio/models/s4.mp3",
+    "seconds": 49.68,
+    "frames": 1491,
+    "hash": "fb58d42637f76b77798d978ce9a19a41652f3e8ce7d77a1a9ba3ceedd8f57241"
+  },
+  {
+    "file": "audio/models/s5.mp3",
+    "seconds": 60.24,
+    "frames": 1808,
+    "hash": "b33acebed8bb11e6d12d920ca19128e5960769094715d2864cc595d21ab6b1c3"
+  },
+  {
+    "file": "audio/models/s6.mp3",
+    "seconds": 31.86,
+    "frames": 956,
+    "hash": "888ef1cd2107f8b4388e446d7aeb892d8bec8a07c9071d5c8703c933adbcffc5"
+  }
+]

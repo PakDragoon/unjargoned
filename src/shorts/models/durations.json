@@ -1,0 +1,26 @@
+[
+  {
+    "file": "audio/short_models/s1.mp3",
+    "seconds": 6.96,
+    "frames": 418,
+    "hash": "eaef89c8310b2a0564c0dfdd9a776c0fad96c322e8cbe9c25f19153d3c87489c"
+  },
+  {
+    "file": "audio/short_models/s2.mp3",
+    "seconds": 15.52,
+    "frames": 932,
+    "hash": "5161fa525375aa739866eae551ec8d636f81c673399501794916a1db35d70ff7"
+  },
+  {
+    "file": "audio/short_models/s3.mp3",
+    "seconds": 7.84,
+    "frames": 471,
+    "hash": "d2e9b7f9da20e06956aa6a0b84104531fba76f4baae3c1a61e8d0053e9955e70"
+  },
+  {
+    "file": "audio/short_models/s4.mp3",
+    "seconds": 5.04,
+    "frames": 303,
+    "hash": "eca57791c2a26799d31396741c4f1b3de44f2c8147c98aebaad0835733b3fc6a"
+  }
+]
