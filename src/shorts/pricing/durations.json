@@ -1,0 +1,26 @@
+[
+  {
+    "file": "audio/short_pricing/s1.mp3",
+    "seconds": 7,
+    "frames": 420,
+    "hash": "c241394ebdc62da17e03de8f4d5199e205b75247d8e023e9d616fda496758ee9"
+  },
+  {
+    "file": "audio/short_pricing/s2.mp3",
+    "seconds": 13,
+    "frames": 780,
+    "hash": "818c6c878939800402d1106345c24ceacf58708b352af3e4f59af0c5a8eb5b35"
+  },
+  {
+    "file": "audio/short_pricing/s3.mp3",
+    "seconds": 8,
+    "frames": 480,
+    "hash": "a43b251daffd785089844bbdfa75ef9da33092d3da8bf04471199da10a4d421b"
+  },
+  {
+    "file": "audio/short_pricing/s4.mp3",
+    "seconds": 7,
+    "frames": 420,
+    "hash": "c4001f975c8414e3b09ef65f7b4720d5fefc3e5596f0f70f05ca5c35a3d3b73f"
+  }
+]

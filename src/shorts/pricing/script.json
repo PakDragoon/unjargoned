@@ -1,0 +1,38 @@
+[
+  {
+    "seconds": 7,
+    "parts": [
+      {
+        "start": 0,
+        "text": "Ever wonder why one PDF upload drains your free AI limit in seconds? It’s because of a hidden re-read tax."
+      }
+    ]
+  },
+  {
+    "seconds": 13,
+    "parts": [
+      {
+        "start": 0,
+        "text": "AI chatbots don’t remember your chat—every time you send a reply, the model re-reads the entire conversation from message one. Meanwhile, smaller “distilled” student models are making single prompts ten times cheaper."
+      }
+    ]
+  },
+  {
+    "seconds": 8,
+    "parts": [
+      {
+        "start": 0,
+        "text": "Fix it in one click: start a fresh chat every time you change topics so you stop paying for old messages."
+      }
+    ]
+  },
+  {
+    "seconds": 7,
+    "parts": [
+      {
+        "start": 0,
+        "text": "Watch the full visual breakdown linked below to see all three hidden meters behind AI pricing."
+      }
+    ]
+  }
+]

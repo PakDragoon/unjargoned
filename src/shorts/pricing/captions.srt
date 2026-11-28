@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:01,971
+Ever wonder why one PDF upload
+
+2
+00:00:02,123 --> 00:00:03,640
+drains your free AI limit in
+
+3
+00:00:03,791 --> 00:00:05,687
+seconds? It’s because of a hidden
+
+4
+00:00:05,838 --> 00:00:06,976
+re-read tax.
+
+5
+00:00:07,000 --> 00:00:09,716
+AI chatbots don’t remember your chat—every
+
+6
+00:00:09,791 --> 00:00:11,111
+time you send a reply, the
+
+7
+00:00:11,149 --> 00:00:13,563
+model re-reads the entire conversation from
+
+8
+00:00:13,714 --> 00:00:16,958
+message one. Meanwhile, smaller “distilled” student
+
+9
+00:00:17,033 --> 00:00:18,919
+models are making single prompts ten
+
+10
+00:00:18,995 --> 00:00:19,975
+times cheaper.
+
+11
+00:00:20,000 --> 00:00:22,000
+Fix it in one click: start
+
+12
+00:00:22,040 --> 00:00:23,520
+a fresh chat every time you
+
+13
+00:00:23,640 --> 00:00:25,360
+change topics so you stop paying
+
+14
+00:00:25,440 --> 00:00:26,560
+for old messages.
+
+15
+00:00:28,000 --> 00:00:29,920
+Watch the full visual breakdown linked
+
+16
+00:00:30,000 --> 00:00:31,840
+below to see all three hidden
+
+17
+00:00:31,920 --> 00:00:33,760
+meters behind AI pricing.
