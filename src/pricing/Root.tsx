@@ -5,13 +5,14 @@ import durations from "./durations.json";
 import timings from "./words.json";
 import { S1 } from "./scenes/S1";
 import { S2 } from "./scenes/S2";
+import { PriceTags } from "./scenes/PriceTags";
 import { S3 } from "./scenes/S3";
 import { S4 } from "./scenes/S4";
 import { S5 } from "./scenes/S5";
 import { S6 } from "./scenes/S6";
 
 const STING_FRAMES = 5 * 30;
-const scenes = [S1, S2, S3, S4, S5, S6];
+const scenes = [S1, S2, PriceTags, S3, S4, S5, S6];
 
 function Scene({ index }: { index: number }) {
   const Content = scenes[index];
@@ -48,6 +49,9 @@ function Full() {
       <Series.Sequence name="Scene 6" durationInFrames={durations[5].frames}>
         <Scene index={5} />
       </Series.Sequence>
+      <Series.Sequence name="Scene 7" durationInFrames={durations[6].frames}>
+        <Scene index={6} />
+      </Series.Sequence>
     </Series>
   );
 }
@@ -82,6 +86,10 @@ export function Root() {
       <Composition
         id="Pricing-S6" component={Scene} width={1920} height={1080} fps={30}
         defaultProps={{ index: 5 }} durationInFrames={durations[5].frames}
+      />
+      <Composition
+        id="Pricing-S7" component={Scene} width={1920} height={1080} fps={30}
+        defaultProps={{ index: 6 }} durationInFrames={durations[6].frames}
       />
     </>
   );

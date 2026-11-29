@@ -7,32 +7,38 @@
   },
   {
     "file": "audio/pricing/s2.mp3",
-    "seconds": 46.166666666666664,
-    "frames": 1385,
-    "hash": "1fb44d567bdc2f83f22b3a83365df22b361235a492e7d12ee9cda7d878a49d33"
+    "seconds": 31.1,
+    "frames": 933,
+    "hash": "2da6a2303d2f795fd3de65a6c46f7736cb56673f0b40d2d8ba85eb8051f34a18"
   },
   {
     "file": "audio/pricing/s3.mp3",
+    "seconds": 52.3,
+    "frames": 1569,
+    "hash": "f3dc7ab9b01fb13e7f6a8b6aca09809225ed093fd179b7b6618d77585801b636"
+  },
+  {
+    "file": "audio/pricing/s4.mp3",
     "seconds": 28.5,
     "frames": 855,
     "hash": "250f8b07455c769bfa79241228821f2b437629d927fa5144bf73c1be80e32c25"
   },
   {
-    "file": "audio/pricing/s4.mp3",
+    "file": "audio/pricing/s5.mp3",
     "seconds": 44.13333333333333,
     "frames": 1324,
     "hash": "d630491719c3c5d48a98bed3e49fac5a9300550d5ba5742c1c0ec4b65cc6224d"
   },
   {
-    "file": "audio/pricing/s5.mp3",
-    "seconds": 25.866666666666667,
-    "frames": 776,
-    "hash": "9650ef937ec4962fb44457e2865231b405aef649174b3252f79b5e3f4a5be8d1"
+    "file": "audio/pricing/s6.mp3",
+    "seconds": 41.333333333333336,
+    "frames": 1240,
+    "hash": "0af5fd9e25242de4299f06635776568065aeeffee8a16fb467b3b771d5d08371"
   },
   {
-    "file": "audio/pricing/s6.mp3",
-    "seconds": 20.733333333333334,
-    "frames": 622,
-    "hash": "2651deb82b006db815a58d0270992736ef000e42c0ffe7b7aa2002f390b798c3"
+    "file": "audio/pricing/s7.mp3",
+    "seconds": 25.0,
+    "frames": 750,
+    "hash": "ed5c398f8c817cba6a6f9e2e5af9e1b8f9b6bea656c8901974c74ab7335c9aa8"
   }
 ]

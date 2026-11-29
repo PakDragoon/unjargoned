@@ -174,7 +174,7 @@ def build(short, selected, key, staging):
             captions.append((offset + group[0][1], offset + group[-1][2],
                              " ".join(word[0] for word in group)))
         offset += seconds
-        if not short and number == 4:
+        if not short and number == 5:
             word, start, end = load(ROOT / "src/dots/timing.json")["long_subscribe"]["words"][0]
             captions.append((offset + 176 / 60 + start, offset + 176 / 60 + end, word))
             offset += 5

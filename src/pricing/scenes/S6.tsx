@@ -4,7 +4,7 @@ import { C } from "../../shorts/dots/theme";
 import { Label, Plate, Reveal, inkLabel, usePricingBeat } from "../Visuals";
 
 const recap = [
-  { icon: "Aa", title: "TOKENS", detail: "What goes in and out" },
+  { icon: "Aa", title: "TOKENS", detail: "Output costs more, cached input less" },
   { icon: "≋", title: "THINKING SCRATCHPAD", detail: "Private tokens for reasoning" },
   { icon: "↓$", title: "DISTILLED MODELS", detail: "Smaller models for routine work" },
 ];
