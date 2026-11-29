@@ -7,7 +7,7 @@ const GREEN = "#b7dfba";
 const GREY = "#c9c4b6";
 
 // Three price tags (input 1x, output 5x, cached ~0.1x), then how a cache hit,
-// its expiry and a one-word change decide which price a follow-up pays.
+// its expiry and an edit to earlier history decide which price a follow-up pays.
 export function PriceTags({ words }: SceneProps) {
   const { t, at } = usePricingBeat(words);
   const list = at("on a typical", 2.7);
@@ -24,18 +24,19 @@ export function PriceTags({ words }: SceneProps) {
   const skip = at("skips the re-read", 31.4);
   const tenth = at("a tenth", 35.0);
   const expire = at("expire", 39.0);
-  const wait = at("wait longer", 41.8);
-  const change = at("change even one word", 43.0);
-  const full = at("pay full price", 45.4);
-  const freePlan = at("your chat app", 49.0);
+  const wait = at("wait too long", 45.6);
+  const change = at("editing an earlier", 50.3);
+  const full = at("pay full price", 46.8);
+  const fine = at("new message at the end", 56.6);
+  const freePlan = at("your chat app", 61.8);
 
-  const title = t < how ? "Three prices, not one." : t < expire ? "How cached tokens work." : "Cached notes expire.";
+  const title = t < how ? "Three prices, not one." : t < expire ? "How cached tokens work." : t < change ? "Cached notes expire." : "Edits break the match.";
   return (
     <Stage title={title} label="METER 1 / PRICE TAGS">
       {t < how ? (
         <Tags t={t} list={list} output={output} five={five} harder={harder} cached={cached} />
       ) : (
-        <Cache t={t} {...{ send, notes, chef, fee, follow, skip, tenth, expire, wait, change, full, freePlan }} />
+        <Cache t={t} {...{ send, notes, chef, fee, follow, skip, tenth, expire, wait, change, full, fine, freePlan }} />
       )}
       <Foley at={list} name="pop" />
       <Foley at={output} name="whoosh" />
@@ -49,6 +50,7 @@ export function PriceTags({ words }: SceneProps) {
       <Foley at={wait} name="thud" />
       <Foley at={change} name="click" />
       <Foley at={full} name="slam" />
+      <Foley at={fine} name="ding" />
     </Stage>
   );
 }
@@ -97,17 +99,15 @@ function Tags({ t, list, output, five, harder, cached }: {
   );
 }
 
-function Cache({ t, send, notes, chef, fee, follow, skip, tenth, expire, wait, change, full, freePlan }: Record<string, number>) {
+function Cache({ t, send, notes, chef, fee, follow, skip, tenth, expire, wait, change, fine, freePlan }: Record<string, number>) {
   const pdfIn = progress(t, send, .4);
   const read = progress(t, send + .3, notes - send - .3);
-  const expired = progress(t, wait, .5);
+  // Expiry and an edit are two separate cases: the notes come back fresh for the edit example.
+  const expired = t < change ? progress(t, wait, .5) : 1 - progress(t, change, .4);
   const miss = t >= change;
   const hit = t >= skip && !miss;
-  // Countdown from 5:00 to 0:00 while the voice says "wait longer".
-  const left = 300 * (1 - progress(t, expire + .6, wait - expire));
-  const clock = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, "0")}`;
   const notesColor = expired > .5 ? GREY : GREEN;
-  const bad = miss || expired > .5 || t >= full;
+  const bad = miss || expired > .5;
   return (
     <>
       {/* Left: the provider reads the PDF once and keeps notes. */}
@@ -139,8 +139,10 @@ function Cache({ t, send, notes, chef, fee, follow, skip, tenth, expire, wait, c
               }}>EXPIRED</div>
             )}
           </div>
-          <div style={{ ...box(770, 40) }}>
-            <Label background={t >= expire ? C.yellow : C.paper} size={26}>⏱ {t >= expire ? clock : "5:00"}</Label>
+          <div style={{ ...box(640, 30), width: 270, textAlign: "right", whiteSpace: "nowrap" }}>
+            <Label background={t >= expire && !miss ? C.yellow : C.paper} size={24}>
+              ⏱ {t >= wait && !miss ? "TIME'S UP" : "5 MIN – 1 HR"}
+            </Label>
           </div>
         </Reveal>
         <Reveal t={t} at={chef} from={20}>
@@ -166,33 +168,42 @@ function Cache({ t, send, notes, chef, fee, follow, skip, tenth, expire, wait, c
         <Plate x={1110} y={318} w={710} h={600} style={{ padding: 0 }}>
           <div style={{ ...box(36, 28), ...inkLabel }}>YOUR FOLLOW-UP</div>
           <div style={{ ...box(36, 90, 640), display: "flex", gap: 12 }}>
-            <div style={{
-              flex: 1, border: "3px solid #141414", padding: "18px 16px", fontSize: 25, fontWeight: 700,
-              background: miss || expired > .5 ? C.sand : hit ? GREEN : C.paper,
-            }}>
-              PDF + chat so far{miss && <> <span style={{ background: C.red, padding: "0 6px" }}>edited</span></>}
-            </div>
-            <div style={{ width: 170, border: "3px solid #141414", padding: "18px 12px", fontSize: 25, fontWeight: 700, background: C.yellow }}>
+            {["PDF", "MSG 1–10", "MSG 11–20"].map((name, i) => (
+              <div key={name} style={{
+                flex: 1, border: "3px solid #141414", padding: "18px 8px", fontSize: 22, fontWeight: 700,
+                textAlign: "center", position: "relative",
+                background: miss ? (i === 0 ? GREEN : i === 1 ? C.red : C.sand) : expired > .5 ? C.sand : hit ? GREEN : C.paper,
+              }}>
+                {name}
+                {miss && i === 1 && <div style={{ ...box(0, -30, 140), ...inkLabel, fontSize: 18, color: C.red }}>EDITED</div>}
+              </div>
+            ))}
+            <div style={{ width: 150, border: "3px solid #141414", padding: "18px 12px", fontSize: 25, fontWeight: 700, background: C.yellow }}>
               New question
             </div>
           </div>
           <div style={{ ...box(36, 200, 640), fontSize: 30, fontWeight: 700 }}>
-            {miss ? "Start changed → no match" : expired > .5 ? "Notes gone → read it all again" : "Same start → matches the notes"}
+            {miss ? "Read again from the edit onward" : expired > .5 ? "Notes gone → read it all again" : "Same start → matches the notes"}
           </div>
           {t >= skip && (
             <div style={{ ...box(36, 290, 640), textAlign: "center" }}>
               <div style={{
                 display: "inline-block", ...inkLabel, fontSize: 64, padding: "16px 34px",
                 border: "4px solid #141414", boxShadow: "8px 8px #141414",
-                background: bad ? C.red : GREEN, scale: `${1 + .08 * (1 - progress(t, bad ? Math.min(wait, change) : skip, .3))}`,
+                background: bad ? C.red : GREEN, scale: `${1 + .08 * (1 - progress(t, miss ? change : bad ? wait : skip, .3))}`,
               }}>
                 {bad ? "FULL PRICE" : "CACHE HIT"}
               </div>
               <div style={{ fontSize: 34, fontWeight: 700, marginTop: 26, opacity: progress(t, tenth, .3) }}>
-                {bad ? "Like your very first message" : "Cached part ≈ 1/10 of the price"}
+                {miss ? "From the edit onward" : bad ? "Like your very first message" : "Cached part ≈ 1/10 of the price"}
               </div>
             </div>
           )}
+          <Reveal t={t} at={fine} from={14}>
+            <div style={{ ...box(36, 520, 640), textAlign: "center" }}>
+              <Label background={GREEN} size={22}>NEW MESSAGE AT THE END = STILL A MATCH ✓</Label>
+            </div>
+          </Reveal>
         </Plate>
       </Reveal>
       <Reveal t={t} at={freePlan}>

@@ -82,7 +82,7 @@ export function S2({ words }: SceneProps) {
               <div style={{ width: `${scanned * 100}%`, height: "100%", background: C.red }} />
             </div>
             <div style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.2 }}>
-              {scanned === 1 ? "The same PDF went back in." : "A follow-up can carry the earlier chat."}
+              {scanned === 1 ? "The same PDF went back in." : "AI doesn't remember: the whole chat goes back in."}
             </div>
           </Plate>
         </>

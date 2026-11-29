@@ -47,409 +47,445 @@ comes down to three hidden meters
 running behind every chat box.
 
 13
-00:00:27,200 --> 00:00:29,920
+00:00:27,200 --> 00:00:29,840
 Meter number one is tokens. AI
 
 14
-00:00:30,000 --> 00:00:32,240
+00:00:29,920 --> 00:00:32,160
 models chop text into tiny pieces
 
 15
-00:00:32,320 --> 00:00:34,800
+00:00:32,240 --> 00:00:34,880
 called tokens. One token is roughly
 
 16
-00:00:34,960 --> 00:00:37,040
+00:00:35,000 --> 00:00:37,040
 three-quarters of an English word. With
 
 17
-00:00:37,120 --> 00:00:39,360
+00:00:37,080 --> 00:00:39,280
 an API, there are two piles:
 
 18
-00:00:39,400 --> 00:00:41,200
+00:00:39,360 --> 00:00:40,960
 the input tokens going in and
 
 19
-00:00:41,240 --> 00:00:43,600
+00:00:41,040 --> 00:00:43,440
 the output tokens coming back. Here’s
 
 20
-00:00:43,680 --> 00:00:45,920
-the hidden re-read tax. When you
+00:00:43,520 --> 00:00:46,240
+the hidden re-read tax. AI models
 
 21
-00:00:46,000 --> 00:00:48,240
-send message twenty-one, the app may
+00:00:46,320 --> 00:00:48,400
+don’t remember your chat. So every
 
 22
-00:00:48,320 --> 00:00:50,240
-send messages one through twenty again
+00:00:48,480 --> 00:00:49,760
+time you send a message, the
 
 23
-00:00:50,320 --> 00:00:52,240
-to give the model context. That
+00:00:49,880 --> 00:00:52,320
+app sends the whole conversation again.
 
 24
-00:00:52,280 --> 00:00:53,680
-can include text from the same
+00:00:52,400 --> 00:00:54,560
+When you send message twenty-one, messages
 
 25
-00:00:53,760 --> 00:00:56,160
-PDF. On the next follow-up, that
+00:00:54,720 --> 00:00:56,000
+one through twenty go back in
 
 26
-00:00:56,240 --> 00:00:58,080
-context can go back in again.
+00:00:56,080 --> 00:00:58,720
+with it, including that same PDF.
 
 27
-00:00:58,300 --> 00:01:00,140
-But not every token costs the
+00:00:58,760 --> 00:01:00,400
+On the next follow-up, it all
 
 28
-00:01:00,220 --> 00:01:02,460
-same. On a typical price list,
+00:01:00,480 --> 00:01:01,520
+goes in again.
 
 29
-00:01:02,540 --> 00:01:04,780
-output tokens cost about five times
+00:01:01,733 --> 00:01:03,493
+But not every token costs the
 
 30
-00:01:04,940 --> 00:01:07,420
-more than input—writing is harder work
+00:01:03,653 --> 00:01:05,733
+same. On a typical price list,
 
 31
-00:01:07,500 --> 00:01:09,900
-than reading. And there’s a third,
+00:01:05,813 --> 00:01:07,973
+output tokens cost about five times
 
 32
-00:01:10,020 --> 00:01:13,140
-much cheaper price: cached tokens. Here’s
+00:01:08,133 --> 00:01:10,453
+more than input—writing is harder work
 
 33
-00:01:13,180 --> 00:01:15,180
-how caching works. The first time
+00:01:10,533 --> 00:01:12,773
+than reading. And there’s a third,
 
 34
-00:01:15,260 --> 00:01:17,420
-you send that fifty-page PDF, the
+00:01:12,853 --> 00:01:16,053
+much cheaper price: cached tokens. Here’s
 
 35
-00:01:17,500 --> 00:01:19,020
-provider reads it and keeps its
+00:01:16,133 --> 00:01:17,973
+how caching works. The first time
 
 36
-00:01:19,100 --> 00:01:20,620
-notes, like a chef who has
+00:01:18,053 --> 00:01:20,213
+you send that fifty-page PDF, the
 
 37
-00:01:20,780 --> 00:01:23,100
-already chopped the vegetables. Some providers
+00:01:20,453 --> 00:01:21,733
+provider reads it and keeps its
 
 38
-00:01:23,180 --> 00:01:24,940
-charge a little extra for that,
+00:01:21,933 --> 00:01:23,333
+notes, like a chef who has
 
 39
-00:01:25,020 --> 00:01:27,180
-once. Send a follow-up that starts
+00:01:23,413 --> 00:01:25,813
+already chopped the vegetables. Some providers
 
 40
-00:01:27,260 --> 00:01:29,180
-with exactly the same text, and
+00:01:25,893 --> 00:01:27,733
+charge a little extra for that,
 
 41
-00:01:29,260 --> 00:01:31,340
-the model skips the re-read. Those
+00:01:27,813 --> 00:01:29,973
+once. Send a follow-up that starts
 
 42
-00:01:31,420 --> 00:01:33,340
-cached tokens often cost about a
+00:01:30,053 --> 00:01:31,973
+with exactly the same text, and
 
 43
-00:01:33,420 --> 00:01:35,420
-tenth of the normal price, sometimes
+00:01:32,053 --> 00:01:34,133
+the model skips the re-read. Those
 
 44
-00:01:35,620 --> 00:01:38,540
-less. But the notes expire—often after
+00:01:34,213 --> 00:01:36,133
+cached tokens often cost about a
 
 45
-00:01:38,620 --> 00:01:41,180
-about five minutes. Wait longer, or
+00:01:36,213 --> 00:01:38,213
+tenth of the normal price, sometimes
 
 46
-00:01:41,260 --> 00:01:42,860
-change even one word near the
+00:01:38,413 --> 00:01:41,253
+less. But the notes expire. Depending
 
 47
-00:01:42,940 --> 00:01:44,540
-start, and you pay full price
+00:01:41,293 --> 00:01:42,853
+on the provider, they last somewhere
 
 48
-00:01:44,700 --> 00:01:46,380
-again, just like your very first
+00:01:42,933 --> 00:01:44,933
+between five minutes and an hour,
 
 49
-00:01:46,460 --> 00:01:48,540
-message. Your chat app sets its
+00:01:45,053 --> 00:01:47,253
+and each use resets the clock.
 
 50
-00:01:48,660 --> 00:01:50,380
-own free-plan limits on top.
+00:01:47,373 --> 00:01:48,773
+Wait too long, and you pay
 
 51
-00:01:50,600 --> 00:01:52,840
-Meter number two is Hidden Thinking.
+00:01:48,853 --> 00:01:50,533
+full price again, just like your
 
 52
-00:01:53,320 --> 00:01:55,160
-In standard fast mode, a model
+00:01:50,693 --> 00:01:52,933
+very first message. Editing an earlier
 
 53
-00:01:55,240 --> 00:01:57,720
-starts printing your answer immediately—so a
+00:01:53,133 --> 00:01:55,093
+message does the same: everything from
 
 54
-00:01:57,800 --> 00:01:59,560
-short reply only costs a handful
+00:01:55,173 --> 00:01:56,933
+that edit onward gets read again
 
 55
-00:01:59,600 --> 00:02:01,240
-of output tokens. But when you
+00:01:57,013 --> 00:01:58,933
+at full price. A new message
 
 56
-00:02:01,320 --> 00:02:02,920
-switch on a Reasoning or Thinking
+00:01:58,973 --> 00:02:00,613
+at the end is fine; only
 
 57
-00:02:03,000 --> 00:02:04,920
-mode, the model writes hundreds or
+00:02:00,693 --> 00:02:02,453
+changes to the earlier history break
 
 58
-00:02:05,160 --> 00:02:07,480
-thousands of private scratchpad tokens behind
+00:02:02,493 --> 00:02:04,373
+the match. Your chat app sets
 
 59
-00:02:07,520 --> 00:02:09,240
-the scenes to test logic and
+00:02:04,453 --> 00:02:06,533
+its own free-plan limits on top.
 
 60
-00:02:09,360 --> 00:02:11,240
-catch mistakes before showing you a
+00:02:06,733 --> 00:02:08,973
+Meter number two is Hidden Thinking.
 
 61
-00:02:11,400 --> 00:02:13,080
-single word. You only see a
+00:02:09,453 --> 00:02:11,293
+In standard fast mode, a model
 
 62
-00:02:13,160 --> 00:02:15,240
-two-sentence answer on screen, yet your
+00:02:11,373 --> 00:02:13,853
+starts printing your answer immediately—so a
 
 63
-00:02:15,400 --> 00:02:16,360
-meter just billed you for an
+00:02:13,933 --> 00:02:15,693
+short reply only costs a handful
 
 64
-00:02:16,520 --> 00:02:18,920
-entire hidden page of rough drafts.
+00:02:15,733 --> 00:02:17,373
+of output tokens. But when you
 
 65
-00:02:19,100 --> 00:02:20,940
-So if long chats and thinking
+00:02:17,453 --> 00:02:19,053
+switch on a Reasoning or Thinking
 
 66
-00:02:21,020 --> 00:02:23,340
-modes burn so many tokens, why
+00:02:19,133 --> 00:02:21,053
+mode, the model writes hundreds or
 
 67
-00:02:23,420 --> 00:02:25,500
-are AI prices dropping tenfold right
+00:02:21,293 --> 00:02:23,613
+thousands of private scratchpad tokens behind
 
 68
-00:02:25,580 --> 00:02:28,030
-now? Two engineering tricks changed the
+00:02:23,653 --> 00:02:25,373
+the scenes to test logic and
 
 69
-00:02:28,230 --> 00:02:31,310
-math. First is Distillation. Instead of
+00:02:25,493 --> 00:02:27,373
+catch mistakes before showing you a
 
 70
-00:02:31,390 --> 00:02:34,030
-forcing a massive, expensive super-model to
+00:02:27,533 --> 00:02:29,213
+single word. You only see a
 
 71
-00:02:34,110 --> 00:02:36,670
-answer every routine question, labs use
+00:02:29,293 --> 00:02:31,373
+two-sentence answer on screen, yet your
 
 72
-00:02:36,750 --> 00:02:38,590
-that giant model as a teacher
+00:02:31,533 --> 00:02:32,493
+meter just billed you for an
 
 73
-00:02:38,670 --> 00:02:40,510
-to train a much smaller, faster
+00:02:32,653 --> 00:02:35,053
+entire hidden page of rough drafts.
 
 74
-00:02:40,590 --> 00:02:42,830
-student model. The small model learns
+00:02:35,233 --> 00:02:37,073
+So if long chats and thinking
 
 75
-00:02:42,870 --> 00:02:45,070
-the teacher’s exact patterns, runs on
+00:02:37,153 --> 00:02:39,473
+modes burn so many tokens, why
 
 76
-00:02:45,150 --> 00:02:46,830
-a fraction of the electricity, and
+00:02:39,553 --> 00:02:41,633
+are AI prices dropping tenfold right
 
 77
-00:02:46,910 --> 00:02:48,670
-delivers ninety percent of the quality
+00:02:41,713 --> 00:02:44,163
+now? Two engineering tricks changed the
 
 78
-00:02:48,830 --> 00:02:51,470
-at one-tenth the price. Second is
+00:02:44,363 --> 00:02:47,443
+math. First is Distillation. Instead of
 
 79
-00:02:51,550 --> 00:02:54,430
-Smart Routing. Modern AI apps silently
+00:02:47,523 --> 00:02:50,163
+forcing a massive, expensive super-model to
 
 80
-00:02:54,670 --> 00:02:57,390
-inspect your prompt first—sending simple questions
+00:02:50,243 --> 00:02:52,803
+answer every routine question, labs use
 
 81
-00:02:57,470 --> 00:02:59,310
-to the cheap, fast model, and
+00:02:52,883 --> 00:02:54,723
+that giant model as a teacher
 
 82
-00:02:59,390 --> 00:03:01,790
-saving the expensive heavyweight engine only
+00:02:54,803 --> 00:02:56,643
+to train a much smaller, faster
 
 83
-00:03:01,870 --> 00:03:03,070
-for hard problems.
+00:02:56,723 --> 00:02:58,963
+student model. The small model learns
 
 84
-00:03:06,247 --> 00:03:07,207
-Subscribe!
+00:02:59,003 --> 00:03:01,203
+the teacher’s exact patterns, runs on
 
 85
-00:03:08,233 --> 00:03:09,833
-Once you see the meter, four
+00:03:01,283 --> 00:03:02,963
+a fraction of the electricity, and
 
 86
-00:03:09,993 --> 00:03:11,433
-quick habits can help you stretch
+00:03:03,043 --> 00:03:04,803
+delivers ninety percent of the quality
 
 87
-00:03:11,513 --> 00:03:13,673
-your free limit. First, start a
+00:03:04,963 --> 00:03:07,603
+at one-tenth the price. Second is
 
 88
-00:03:13,753 --> 00:03:15,673
-new chat whenever you switch topics
+00:03:07,683 --> 00:03:10,563
+Smart Routing. Modern AI apps silently
 
 89
-00:03:15,753 --> 00:03:17,433
-so you stop carrying old messages
+00:03:10,803 --> 00:03:13,523
+inspect your prompt first—sending simple questions
 
 90
-00:03:17,513 --> 00:03:20,313
-into the new conversation. Second, keep
+00:03:13,603 --> 00:03:15,443
+to the cheap, fast model, and
 
 91
-00:03:20,393 --> 00:03:22,553
-Thinking Mode off for routine writing
+00:03:15,523 --> 00:03:17,923
+saving the expensive heavyweight engine only
 
 92
-00:03:22,633 --> 00:03:23,833
-and turn it on only for
+00:03:18,003 --> 00:03:19,203
+for hard problems.
 
 93
-00:03:23,913 --> 00:03:27,113
-math, code, or tricky logic. Third,
+00:03:22,380 --> 00:03:23,340
+Subscribe!
 
 94
-00:03:27,193 --> 00:03:29,193
-for private or repetitive tasks, run
+00:03:24,367 --> 00:03:25,967
+Once you see the meter, four
 
 95
-00:03:29,273 --> 00:03:31,353
-a small open-weight model locally on
+00:03:26,127 --> 00:03:27,567
+quick habits can help you stretch
 
 96
-00:03:31,433 --> 00:03:33,193
-your own machine where tokens cost
+00:03:27,647 --> 00:03:29,807
+your free limit. First, start a
 
 97
-00:03:33,353 --> 00:03:36,393
-zero. Fourth, for big jobs, hand
+00:03:29,887 --> 00:03:31,807
+new chat whenever you switch topics
 
 98
-00:03:36,433 --> 00:03:37,833
-the long task to a separate
+00:03:31,887 --> 00:03:33,567
+so you stop carrying old messages
 
 99
-00:03:37,913 --> 00:03:39,833
-side session—some tools call it a
+00:03:33,647 --> 00:03:36,447
+into the new conversation. Second, keep
 
 100
-00:03:39,913 --> 00:03:41,993
-sub-agent. It does the heavy reading
+00:03:36,527 --> 00:03:38,687
+Thinking Mode off for routine writing
 
 101
-00:03:42,033 --> 00:03:43,513
-in its own space and passes
+00:03:38,767 --> 00:03:39,967
+and turn it on only for
 
 102
-00:03:43,593 --> 00:03:45,353
-back only a short summary, so
+00:03:40,047 --> 00:03:43,247
+math, code, or tricky logic. Third,
 
 103
-00:03:45,433 --> 00:03:47,113
-your main chat stays small and
+00:03:43,327 --> 00:03:45,327
+for private or repetitive tasks, run
 
 104
-00:03:47,193 --> 00:03:49,353
-every new message re-sends less.
+00:03:45,407 --> 00:03:47,487
+a small open-weight model locally on
 
 105
-00:03:49,567 --> 00:03:51,487
-Tokens measure the words going in
+00:03:47,567 --> 00:03:49,327
+your own machine where tokens cost
 
 106
-00:03:51,567 --> 00:03:54,927
-and out—output costs more, cached input
+00:03:49,487 --> 00:03:52,527
+zero. Fourth, for big jobs, hand
 
 107
-00:03:55,007 --> 00:03:58,527
-costs less—thinking modes add invisible scratchpad
+00:03:52,567 --> 00:03:53,967
+the long task to a separate
 
 108
-00:03:58,607 --> 00:04:00,927
-pages, and distilled student models are
+00:03:54,047 --> 00:03:55,967
+side session—some tools call it a
 
 109
-00:04:01,007 --> 00:04:03,887
-why everyday AI keeps getting cheaper.
+00:03:56,047 --> 00:03:58,127
+sub-agent. It does the heavy reading
 
 110
-00:04:04,367 --> 00:04:06,167
-Next up—now that models are cheap
+00:03:58,167 --> 00:03:59,647
+in its own space and passes
 
 111
-00:04:06,207 --> 00:04:08,207
-enough to run non-stop, how do
+00:03:59,727 --> 00:04:01,487
+back only a short summary, so
 
 112
-00:04:08,287 --> 00:04:10,127
-AI agents actually plug into your
+00:04:01,567 --> 00:04:03,247
+your main chat stays small and
 
 113
-00:04:10,287 --> 00:04:13,167
-Gmail, Calendar, and files safely? Watch
+00:04:03,327 --> 00:04:05,487
+every new message re-sends less.
 
 114
-00:04:13,327 --> 00:04:14,367
+00:04:05,700 --> 00:04:07,620
+Tokens measure the words going in
+
+115
+00:04:07,700 --> 00:04:11,060
+and out—output costs more, cached input
+
+116
+00:04:11,140 --> 00:04:14,660
+costs less—thinking modes add invisible scratchpad
+
+117
+00:04:14,740 --> 00:04:17,060
+pages, and distilled student models are
+
+118
+00:04:17,140 --> 00:04:20,020
+why everyday AI keeps getting cheaper.
+
+119
+00:04:20,500 --> 00:04:22,300
+Next up—now that models are cheap
+
+120
+00:04:22,340 --> 00:04:24,340
+enough to run non-stop, how do
+
+121
+00:04:24,420 --> 00:04:26,260
+AI agents actually plug into your
+
+122
+00:04:26,420 --> 00:04:29,300
+Gmail, Calendar, and files safely? Watch
+
+123
+00:04:29,460 --> 00:04:30,500
 this breakdown next.
