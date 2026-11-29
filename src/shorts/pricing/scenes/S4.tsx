@@ -12,7 +12,7 @@ const meters = [
 export function S4({ words }: SceneProps) {
   const { t, at } = usePricingBeat(words);
   const arrow = at("below", 2.2);
-  const metersAt = at("three", 3.7, arrow);
+  const metersAt = at("three hidden meters", 3.7);
 
   return (
     <Stage short title="See all three meters." label="THE FULL BREAKDOWN">

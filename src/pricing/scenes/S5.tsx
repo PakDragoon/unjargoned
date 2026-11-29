@@ -21,9 +21,9 @@ const demoBox = { ...inkLabel, fontSize: 22, border: "3px solid #141414", paddin
 
 export function S5({ words }: SceneProps) {
   const { t, at } = usePricingBeat(words);
-  const first = at("first", 6, 5);
-  const second = at("second", 15, 14);
-  const third = at("third", 24, 23);
+  const first = at("first start a new chat", 5);
+  const second = at("second keep thinking", 13);
+  const third = at("third for private", 20);
   const firstCard = Math.max(.5, first - 3);
   const reset = progress(t, first + .75, .9);
   const toggle = progress(t, second + 1.5, .5);

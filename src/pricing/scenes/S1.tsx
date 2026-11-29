@@ -53,7 +53,7 @@ export function S1({ words }: SceneProps) {
           </div>
         </Reveal>
       </ChatWindow>
-      <Reveal t={t} at={at("meters", 22, 13)}>
+      <Reveal t={t} at={at("three hidden meters", 21)}>
         <div style={{ ...box(100, 914, 1720), display: "flex", gap: 18, justifyContent: "center" }}>
           <Label background={C.red}>TOKENS</Label>
           <Label>THINKING TIME</Label>

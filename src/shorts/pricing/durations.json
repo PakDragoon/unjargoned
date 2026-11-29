@@ -1,26 +1,26 @@
 [
   {
     "file": "audio/short_pricing/s1.mp3",
-    "seconds": 7,
-    "frames": 420,
-    "hash": "c241394ebdc62da17e03de8f4d5199e205b75247d8e023e9d616fda496758ee9"
+    "seconds": 7.533333333333333,
+    "frames": 452,
+    "hash": "1632d215ad0d93082da9d0ba8325443ca2414e8df1eeec88d167ce2219cd2a79"
   },
   {
     "file": "audio/short_pricing/s2.mp3",
-    "seconds": 13,
-    "frames": 780,
-    "hash": "818c6c878939800402d1106345c24ceacf58708b352af3e4f59af0c5a8eb5b35"
+    "seconds": 11.6,
+    "frames": 696,
+    "hash": "5bb79c57fa8253600c40400057e981d2a1ddc5db89d11128a9edc86513fc6d8c"
   },
   {
     "file": "audio/short_pricing/s3.mp3",
-    "seconds": 8,
-    "frames": 480,
-    "hash": "a43b251daffd785089844bbdfa75ef9da33092d3da8bf04471199da10a4d421b"
+    "seconds": 6.733333333333333,
+    "frames": 404,
+    "hash": "10c26a9e4f6bb0a69c817f85a3568ac72ecb34daa66a244cb5f6b53060473a47"
   },
   {
     "file": "audio/short_pricing/s4.mp3",
-    "seconds": 7,
-    "frames": 420,
-    "hash": "c4001f975c8414e3b09ef65f7b4720d5fefc3e5596f0f70f05ca5c35a3d3b73f"
+    "seconds": 6.083333333333333,
+    "frames": 365,
+    "hash": "65ea457fc0d5ce57143464102bfe9774e4db1937911be264a387362a8d1b363c"
   }
 ]

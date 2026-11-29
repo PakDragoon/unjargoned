@@ -35,12 +35,12 @@ function Teacher() {
 export function S4({ words }: SceneProps) {
   const { t, at } = usePricingBeat(words);
   const teacher = .65;
-  const transfer = at("teacher", 21, 9);
-  const student = at("student", 26, transfer);
-  const stamp = at("price", 36, student);
-  const routing = at("routing", 39, 38);
-  const cheap = at("simple", routing + 4, routing);
-  const hard = at("expensive", cheap + 3, cheap);
+  const transfer = at("as a teacher", 17);
+  const student = at("smaller faster student model", 20);
+  const stamp = at("one-tenth the price", 31);
+  const routing = at("smart routing", 33);
+  const cheap = at("simple questions", routing + 4);
+  const hard = at("expensive heavyweight", cheap + 3);
   const belt = progress(t, transfer, 1);
   const loaded = Math.min(1, Math.max(0, (t - transfer) / Math.max(4, student - transfer + 2)));
   const examples = Math.floor(2400 * loaded);

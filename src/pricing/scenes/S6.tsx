@@ -12,7 +12,7 @@ const recap = [
 export function S6({ words }: SceneProps) {
   const { t, at } = usePricingBeat(words);
   const cues = [at("tokens", 0), at("thinking", 3), at("distilled", 6)];
-  const next = at("next", 11, 10);
+  const next = at("next up", 9);
 
   return (
     <Stage title="Three meters behind AI pricing." label="RECAP">

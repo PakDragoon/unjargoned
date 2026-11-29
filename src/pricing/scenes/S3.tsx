@@ -20,10 +20,10 @@ function Cost({ amount }: { amount: string }) {
 export function S3({ words }: SceneProps) {
   const { t, at } = usePricingBeat(words);
   const fast = .25;
-  const quickReply = at("answer", 9, 5);
+  const quickReply = at("printing your answer", 5);
   const thinking = 1.1;
-  const scratch = at("scratchpad", 24, 19);
-  const final = Math.max(scratch + 4, at("answer", 35, 26));
+  const scratch = at("private scratchpad", 16);
+  const final = Math.max(scratch + 2, at("two-sentence answer", 25));
   const fill = Math.min(1, Math.max(0, (t - scratch) / (final - scratch - .45)));
   const cost = t < final ? (fill * .11).toFixed(2) : "0.12";
 

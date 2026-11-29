@@ -4,18 +4,22 @@ import { C } from "../../dots/theme";
 import { ChatWindow, Label, Plate, Reveal, Thread, inkLabel, usePricingBeat } from "../../../pricing/Visuals";
 
 export function S2({ words }: SceneProps) {
-  const { t, at } = usePricingBeat(words);
-  const switchAt = at("meanwhile", 8, 4);
-  const initial = Math.max(.45, Math.min(switchAt - 4.5, at("every", 2)));
-  const scans = [initial, initial + 2.15];
+  const { t, at, end } = usePricingBeat(words);
+  const switchAt = at("meanwhile", 7);
+  const cacheAt = at("some APIs", 3.5);
+  const initial = Math.min(at("reply", .8), .8);
+  const scans = [initial, initial + 1.4];
   const cycle = t >= scans[1] ? 1 : 0;
-  const scanned = Math.min(1, Math.max(0, (t - scans[cycle]) / 1.45));
-  const active = scanned > 0 && scanned < 1;
-  const stamp = Math.min(11.95, at("ten", 11.3, switchAt));
+  const scanned = Math.min(1, Math.max(0, (t - scans[cycle]) / 1.05));
+  const active = t < cacheAt && scanned > 0 && scanned < 1;
+  const stamp = Math.min(end - .3, at("up to ten", 10));
   const lights = progress(t, switchAt + .25, 1.25);
 
   return (
-    <Stage short title={t < switchAt ? "The hidden re-read tax." : "Smaller models cost less."} label="TWO PRICING LEVERS">
+    <Stage
+      short label="TWO PRICING LEVERS"
+      title={t < cacheAt ? "The hidden re-read tax." : t < switchAt ? "Cached tokens can cost less." : "Smaller models cost less."}
+    >
       {t < switchAt ? (
         <ChatWindow x={83} y={525} w={794} h={694} name="chat / conversation history">
           <div style={box(28, 22, 727)}>
@@ -24,7 +28,8 @@ export function S2({ words }: SceneProps) {
               <Label size={26} background={t >= initial ? C.red : C.sand}>
                 {t >= initial ? `SEND #${16 + cycle}` : "15 PRIOR MESSAGES"}
               </Label>
-              {scanned === 1 && <Label size={26} background="#b7dfba">1 NEW REPLY ✓</Label>}
+              {t >= cacheAt ? <Label size={22} background="#b7dfba">CACHE HIT → LOWER INPUT RATE</Label>
+                : scanned === 1 && <Label size={26} background="#b7dfba">1 NEW REPLY ✓</Label>}
             </div>
           </div>
         </ChatWindow>
@@ -48,14 +53,14 @@ export function S2({ words }: SceneProps) {
             </Plate>
           </Reveal>
           <Reveal t={t} at={stamp} from={-88} duration={.25}>
-            <div style={{ ...box(122, 1030, 714), textAlign: "center" }}><Stamp text="10× CHEAPER" size={62} /></div>
+            <div style={{ ...box(122, 1030, 714), textAlign: "center" }}><Stamp text="UP TO 10× CHEAPER" size={52} /></div>
           </Reveal>
         </>
       )}
       {scans.map((start) => (
         <React.Fragment key={start}>
           <Foley at={start} name="whoosh" />
-          {[.28, .63, .99, 1.34].map((offset) => <Foley key={offset} at={start + offset} name="tick" />)}
+          {[.24, .48, .72, .96].map((offset) => <Foley key={offset} at={start + offset} name="tick" />)}
         </React.Fragment>
       ))}
       <Foley at={stamp} name="stamp" />

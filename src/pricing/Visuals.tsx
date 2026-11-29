@@ -1,21 +1,26 @@
-import React, { type CSSProperties, type ReactNode } from "react";
+import React, { useMemo, type CSSProperties, type ReactNode } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { box, mono, panel, progress, type Word } from "../models/Editorial";
 import { CloudWindow } from "../shorts/dots/kit";
 import { C } from "../shorts/dots/theme";
 
+const cueTokens = (text: string) => text.toLowerCase().replace(/['’]/g, "").match(/[a-z0-9]+/g) ?? [];
+
 export function usePricingBeat(words: Word[]) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  function at(token: string, fallback: number, after = 0) {
-    const match = words.find(([word, start]) =>
-      start >= after && word.toLowerCase().split(/[—–]/).some(
-        (part) => part.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "") === token,
-      ),
+  const tokens = useMemo(() => words.flatMap(([word, start]) =>
+    cueTokens(word).map((token) => ({ token, start })),
+  ), [words]);
+  const end = words[words.length - 1]?.[2] ?? 0;
+  function at(phrase: string, fallback: number) {
+    const needle = cueTokens(phrase);
+    const match = tokens.find((_, index) =>
+      needle.every((token, offset) => tokens[index + offset]?.token === token),
     );
-    return match?.[1] ?? fallback;
+    return match?.start ?? Math.min(fallback, end);
   }
-  return { t: frame / fps, at };
+  return { t: frame / fps, at, end };
 }
 
 export const inkLabel: CSSProperties = { ...mono, fontSize: 24, fontWeight: 700 };
