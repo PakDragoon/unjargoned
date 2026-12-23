@@ -1,26 +1,26 @@
 [
   {
-    "file": null,
-    "seconds": 5.266666666666667,
-    "frames": 316,
+    "file": "audio/short_sycophancy/s1.mp3",
+    "seconds": 7.333333333333333,
+    "frames": 440,
     "hash": "3f10cf7017b103b0d93d4363b6e75e99fe3ec544a17ed132bfba59fdfd098518"
   },
   {
-    "file": null,
-    "seconds": 9.616666666666667,
-    "frames": 577,
+    "file": "audio/short_sycophancy/s2.mp3",
+    "seconds": 10.6,
+    "frames": 636,
     "hash": "b4da20ea1e17e11228b3054a098df09be4da5a162831403921b82caaf210effc"
   },
   {
-    "file": null,
-    "seconds": 4.4,
-    "frames": 264,
+    "file": "audio/short_sycophancy/s3.mp3",
+    "seconds": 5.166666666666667,
+    "frames": 310,
     "hash": "41d4f461e241a5fd6a586a640ff392d8d4a247d804dcc9a41c99f1891297a5db"
   },
   {
-    "file": null,
-    "seconds": 3.6666666666666665,
-    "frames": 220,
+    "file": "audio/short_sycophancy/s4.mp3",
+    "seconds": 4.683333333333334,
+    "frames": 281,
     "hash": "4496c2ab78d299820ca54959dc56d4f172e7d42920f5ffa9c8122246e260be7e"
   }
 ]
