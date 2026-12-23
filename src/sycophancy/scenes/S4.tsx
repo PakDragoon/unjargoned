@@ -50,11 +50,11 @@ export function S4({ words }: SceneProps) {
         <>
           <Fix n={1} t={t} at={first} title="HIDE YOUR OPINION">
             <div style={{ ...note, ...box(36, 160, 468), background: C.sand, fontSize: 35, whiteSpace: "nowrap" }}>
-              <CrossedOut p={progress(t, compare - .8, .5)}>“My friend thinks X...”</CrossedOut>
+              <CrossedOut p={progress(t, compare - .8, .5)}>“My friend thinks A...”</CrossedOut>
             </div>
             <div style={{ ...box(0, 262, 540), textAlign: "center", fontSize: 72, lineHeight: 1, opacity: progress(t, compare, .3) }}>↓</div>
             <div style={{ ...note, ...box(36, 350, 468), background: "#b7dfba", fontSize: 62, padding: "36px 24px", opacity: progress(t, compare, .3) }}>
-              “Compare X and Y.”
+              “Compare A and B.”
             </div>
           </Fix>
           <Fix n={2} t={t} at={second} title="ASK FOR THE FLAW">
