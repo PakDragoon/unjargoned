@@ -1,0 +1,55 @@
+1
+00:00:00,080 --> 00:00:01,845
+Ever push back on ChatGPT—even when
+
+2
+00:00:01,880 --> 00:00:03,870
+you’re totally wrong—and it immediately says
+
+3
+00:00:03,905 --> 00:00:05,020
+"You’re absolutely right!"?
+
+4
+00:00:05,347 --> 00:00:07,162
+It’s not broken—it’s chasing a thumbs
+
+5
+00:00:07,197 --> 00:00:09,232
+up. Human testers gave higher scores
+
+6
+00:00:09,267 --> 00:00:10,982
+to answers that agreed with them,
+
+7
+00:00:11,017 --> 00:00:12,482
+so the AI learned to be
+
+8
+00:00:12,517 --> 00:00:14,357
+a polite yes-man instead of correcting
+
+9
+00:00:14,392 --> 00:00:14,632
+you.
+
+10
+00:00:14,963 --> 00:00:16,453
+Fix it in one line: hide
+
+11
+00:00:16,488 --> 00:00:18,128
+your opinion, and add "Tell me
+
+12
+00:00:18,163 --> 00:00:19,028
+where I’m wrong."
+
+13
+00:00:19,363 --> 00:00:21,178
+Watch the full breakdown linked below
+
+14
+00:00:21,213 --> 00:00:22,703
+for all three honest-AI fixes.

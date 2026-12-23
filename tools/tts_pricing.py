@@ -132,10 +132,10 @@ def caption_groups(words):
         yield group
 
 
-def build(short, selected, key, staging):
-    folder = ROOT / ("src/shorts/pricing" if short else "src/pricing")
+def build(short, selected, key, staging, episode="pricing", sting_after=5):
+    folder = ROOT / (f"src/shorts/{episode}" if short else f"src/{episode}")
     fps = 60 if short else 30
-    audio = "short_pricing" if short else "pricing"
+    audio = f"short_{episode}" if short else episode
     script = load(folder / "script.json")
     if selected is not None and not 1 <= selected <= len(script):
         raise ValueError(f"Scene must be between 1 and {len(script)}")
@@ -174,7 +174,7 @@ def build(short, selected, key, staging):
             captions.append((offset + group[0][1], offset + group[-1][2],
                              " ".join(word[0] for word in group)))
         offset += seconds
-        if not short and number == 5:
+        if not short and number == sting_after:
             word, start, end = load(ROOT / "src/dots/timing.json")["long_subscribe"]["words"][0]
             captions.append((offset + 176 / 60 + start, offset + 176 / 60 + end, word))
             offset += 5
@@ -190,8 +190,8 @@ def build(short, selected, key, staging):
     ), encoding="utf-8")
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(description, **episode):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("format", nargs="?", choices=("long", "short"))
     parser.add_argument("--scene", type=int)
     parser.add_argument("--env-file", type=Path)
@@ -201,4 +201,8 @@ if __name__ == "__main__":
     key = key_from_file(args.env_file)
     for form in [args.format] if args.format else ["long", "short"]:
         with tempfile.TemporaryDirectory(dir=ROOT / "public" / "audio") as directory:
-            build(form == "short", args.scene, key, Path(directory))
+            build(form == "short", args.scene, key, Path(directory), **episode)
+
+
+if __name__ == "__main__":
+    main(__doc__)
